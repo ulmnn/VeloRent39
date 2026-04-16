@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent39 - Прокат велосипедов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo">VeloRent39 - Прокат велосипедов</div>
+            <div class="logo-subtitle">Свобода передвижения для активного отдыха</div>
+        </div>
+        <nav>
+            <a href="catalog.html">Каталог</a>
+            <a href="rent.html">Условия аренды</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-overlay">
+            <h1>Аренда велосипедов в Калининграде</h1>
+            <p>Исследуйте город и побережье с комфортом на наших надёжных велосипедах</p>
+        </div>
+    </div>
+
+    <section>
+        <h2>Популярные модели</h2>
+        <p class="subtitle">Велосипеды, самокаты и аксессуары для любого возраста</p>
+
+        <div class="products-grid">
+            <!-- Городской велосипед -->
+            <div class="product-card">
+                <img src="images/city/bike1.jpg" class="product-image" alt="Городской велосипед">
+                <div class="product-info">
+                    <h3 class="product-title">Городской велосипед Trek FX</h3>
+                    <p class="product-description">Артикул: CB-01</p>
+                    <p class="product-price">500 ₽ / 1 час</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+            <!-- Горный велосипед -->
+            <div class="product-card">
+                <img src="images/mtb/bike1.jpg" class="product-image" alt="Горный велосипед">
+                <div class="product-info">
+                    <h3 class="product-title">Горный велосипед Giant Talon</h3>
+                    <p class="product-description">Артикул: MTB-02</p>
+                    <p class="product-price">700 ₽ / 1 час</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+            <!-- Электровелосипед -->
+            <div class="product-card">
+                <img src="images/electro/bike1.jpg" class="product-image" alt="Электровелосипед">
+                <div class="product-info">
+                    <h3 class="product-title">Электровелосипед Xiaomi Himo</h3>
+                    <p class="product-description">Артикул: EB-03</p>
+                    <p class="product-price">1200 ₽ / 1 час</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>VeloRent39 - пункт проката велосипедов в Калининграде. Мы предлагаем качественный инвентарь для прогулок по городу и области.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>г. Калининград, ул. Горького, 23</p>
+                <p>info@velorent39.ru</p>
+                <p>+7 (4012) 123-456</p>
+            </div>
+            <div class="footer-section">
+                <h3>Часы работы</h3>
+                <p>Пн-Вс: 09:00 - 21:00</p>
+                <p>Без выходных</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px;">© 2025 VeloRent39. Проект для курсовой работы</p>
+    </footer>
+
+    <!-- Всплывающее окно бронирования -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-button">&times;</span>
+            <h2>Бронирование велосипеда</h2>
+            <form>
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required placeholder="Ваше имя">
+
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+
+                <label for="date">Дата аренды:</label>
+                <input type="text" id="date" name="date" placeholder="Выберите дату">
+
+                <button type="submit" class="rent-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.rent-btn');
+        const popup = document.getElementById('popup');
+        const closeBtn = document.querySelector('.close-button');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                popup.style.display = 'flex';
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === popup) {
+                popup.style.display = 'none';
+            }
+        });
+
+        document.querySelector('.logo-container').addEventListener('click', function() {
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

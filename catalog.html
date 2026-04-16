@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent39 - Каталог велосипедов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo">VeloRent39 - Прокат велосипедов</div>
+            <div class="logo-subtitle">Свобода передвижения для активного отдыха</div>
+        </div>
+        <nav>
+            <a href="catalog.html">Каталог</a>
+            <a href="rent.html">Условия аренды</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <section>
+        <h1>Каталог</h1>
+        <p class="subtitle">Выберите категорию велосипедов</p>
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev">&lt;</button>
+            <div class="categories-carousel">
+                <!-- Городские -->
+                <div class="category-card" onclick="window.location.href='city.html'">
+                    <img src="images/city/bike1.jpg" class="category-photo" alt="Городские велосипеды">
+                    <div class="category-info">
+                        <div class="category-title">Городские</div>
+                        <div class="category-count">4 модели</div>
+                    </div>
+                </div>
+                <!-- Горные -->
+                <div class="category-card" onclick="window.location.href='mtb.html'">
+                    <img src="images/mtb/bike1.jpg" class="category-photo" alt="Горные велосипеды">
+                    <div class="category-info">
+                        <div class="category-title">Горные</div>
+                        <div class="category-count">3 модели</div>
+                    </div>
+                </div>
+                <!-- Детские -->
+                <div class="category-card" onclick="window.location.href='kids.html'">
+                    <img src="images/kids/bike1.jpg" class="category-photo" alt="Детские велосипеды">
+                    <div class="category-info">
+                        <div class="category-title">Детские</div>
+                        <div class="category-count">5 моделей</div>
+                    </div>
+                </div>
+                <!-- Электро -->
+                <div class="category-card" onclick="window.location.href='electro.html'">
+                    <img src="images/electro/bike1.jpg" class="category-photo" alt="Электровелосипеды">
+                    <div class="category-info">
+                        <div class="category-title">Электро</div>
+                        <div class="category-count">2 модели</div>
+                    </div>
+                </div>
+                <!-- Аксессуары -->
+                <div class="category-card" onclick="window.location.href='accessories.html'">
+                    <img src="images/accessories/helmet.jpg" class="category-photo" alt="Аксессуары">
+                    <div class="category-info">
+                        <div class="category-title">Аксессуары</div>
+                        <div class="category-count">Шлемы, замки</div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next">&gt;</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>VeloRent39 - пункт проката велосипедов в Калининграде. Мы предлагаем качественный инвентарь для прогулок по городу и области.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>г. Калининград, ул. Горького, 23</p>
+                <p>info@velorent39.ru</p>
+                <p>+7 (4012) 123-456</p>
+            </div>
+            <div class="footer-section">
+                <h3>Часы работы</h3>
+                <p>Пн-Вс: 09:00 - 21:00</p>
+                <p>Без выходных</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px;">© 2025 VeloRent39. Проект для курсовой работы</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.categories-carousel');
+            const cards = document.querySelectorAll('.category-card');
+            const btnPrev = document.querySelector('.carousel-btn.prev');
+            const btnNext = document.querySelector('.carousel-btn.next');
+            let currentIndex = 0;
+            const cardWidth = cards[0].offsetWidth + 40;
+            const visibleCards = window.innerWidth <= 768 ? 1 : 3;
+
+            function updateCarousel() {
+                const offset = -currentIndex * cardWidth;
+                carousel.style.transform = `translateX(${offset}px)`;
+                btnPrev.style.display = currentIndex === 0 ? 'none' : 'flex';
+                btnNext.style.display = currentIndex >= cards.length - visibleCards ? 'none' : 'flex';
+            }
+
+            btnPrev.addEventListener('click', function() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                }
+            });
+
+            btnNext.addEventListener('click', function() {
+                if (currentIndex < cards.length - visibleCards) {
+                    currentIndex++;
+                    updateCarousel();
+                }
+            });
+
+            updateCarousel();
+
+            window.addEventListener('resize', function() {
+                const newVisibleCards = window.innerWidth <= 768 ? 1 : 3;
+                if (newVisibleCards !== visibleCards) {
+                    currentIndex = 0;
+                    updateCarousel();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

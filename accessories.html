@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeloRent39 - Аксессуары</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <div class="logo">VeloRent39 - Прокат велосипедов</div>
+            <div class="logo-subtitle">Свобода передвижения для активного отдыха</div>
+        </div>
+        <nav>
+            <a href="catalog.html">Каталог</a>
+            <a href="rent.html">Условия аренды</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <section>
+        <a href="catalog.html" class="back-link">← Вернуться в каталог</a>
+        <h1>Аксессуары</h1>
+        <p class="subtitle">Шлемы, замки и другая экипировка для безопасной езды</p>
+
+        <div class="products-grid">
+            <!-- Шлем -->
+            <div class="product-card">
+                <img src="images/accessories/helmet.jpg" class="product-image" alt="Велосипедный шлем">
+                <div class="product-info">
+                    <h3 class="product-title">Шлем взрослый</h3>
+                    <p class="product-description">Размер M/L</p>
+                    <p class="product-price">150 ₽ / день</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+            <!-- Замок -->
+            <div class="product-card">
+                <img src="images/accessories/lock.jpg" class="product-image" alt="Велосипедный замок">
+                <div class="product-info">
+                    <h3 class="product-title">Замок тросовый</h3>
+                    <p class="product-description">Длина 120 см</p>
+                    <p class="product-price">100 ₽ / день</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+            <!-- Насос -->
+            <div class="product-card">
+                <img src="images/accessories/pump.jpg" class="product-image" alt="Насос">
+                <div class="product-info">
+                    <h3 class="product-title">Насос ножной</h3>
+                    <p class="product-description">Универсальный</p>
+                    <p class="product-price">бесплатно (по запросу)</p>
+                    <button class="rent-btn">Заказать</button>
+                </div>
+            </div>
+            <!-- Детский шлем -->
+            <div class="product-card">
+                <img src="images/accessories/kids_helmet.jpg" class="product-image" alt="Детский шлем">
+                <div class="product-info">
+                    <h3 class="product-title">Шлем детский</h3>
+                    <p class="product-description">Размер S</p>
+                    <p class="product-price">120 ₽ / день</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>VeloRent39 - пункт проката велосипедов в Калининграде. Мы предлагаем качественный инвентарь для прогулок по городу и области.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>г. Калининград, ул. Горького, 23</p>
+                <p>info@velorent39.ru</p>
+                <p>+7 (4012) 123-456</p>
+            </div>
+            <div class="footer-section">
+                <h3>Часы работы</h3>
+                <p>Пн-Вс: 09:00 - 21:00</p>
+                <p>Без выходных</p>
+            </div>
+        </div>
+        <p style="margin-top: 30px;">© 2025 VeloRent39. Проект для курсовой работы</p>
+    </footer>
+
+    <!-- Всплывающее окно -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-button">&times;</span>
+            <h2>Заказ аксессуара</h2>
+            <form>
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required placeholder="Ваше имя">
+                <label for="phone">Телефон:</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                <label for="item">Аксессуар:</label>
+                <input type="text" id="item" name="item" placeholder="Что хотите заказать?">
+                <button type="submit" class="rent-btn">Отправить заявку</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const buttons = document.querySelectorAll('.rent-btn');
+        const popup = document.getElementById('popup');
+        const closeBtn = document.querySelector('.close-button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => popup.style.display = 'flex');
+        });
+        closeBtn.addEventListener('click', () => popup.style.display = 'none');
+        window.addEventListener('click', (e) => {
+            if (e.target === popup) popup.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
